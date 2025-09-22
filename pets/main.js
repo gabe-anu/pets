@@ -22,9 +22,16 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
 
 
+const ambientLight = new THREE.AmbientLight(0x404040, 0.6);
+scene.add(ambientLight);
+
+const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+directionalLight.position.set(1, 1, 1);
+scene.add(directionalLight);
+
 const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('canvas') });
 const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true; // enable damping
+controls.enableDamping = true; 
 
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setClearColor(new THREE.Color(0xffffff)); 
@@ -33,14 +40,22 @@ const loader = new GLTFLoader();
 
 let shiba;
 loader.load(
-    '/shiba.glb', // Replace with the path to your Shiba model
+    './shiba.glb',
     function (gltf) {
         shiba = gltf.scene;
         scene.add(shiba);
+        console.log('Shiba model loaded successfully!', shiba);
+        
+        
+        shiba.position.set(0, 0, 0);
+        shiba.scale.set(1, 1, 1);
     },
-    undefined,
+    function (progress) {
+        console.log('Loading progress:', (progress.loaded / progress.total * 100) + '%');
+    },
     function (error) {
-        console.error(error);
+        console.error('Error loading Shiba model:', error);
+        console.log('Make sure shiba.glb is in the public folder');
     }
 );
 
@@ -61,7 +76,7 @@ function onDocumentMouseDown(event) {
 
     if (intersects.length > 0) {
         // Play audio
-        audio.currentTime = 0; // Reset audio to beginning
+        audio.currentTime = 0; 
         audio.play().catch(e => console.log('Audio play failed:', e));
         
         // Change background color
@@ -87,7 +102,7 @@ document.addEventListener('mousedown', onDocumentMouseDown, false);
 
 function animate() {
   requestAnimationFrame(animate);
-  controls.update(); // Update controls with damping
+  controls.update();
   renderer.render(scene, camera);
 }
 
