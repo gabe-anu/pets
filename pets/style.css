@@ -1,0 +1,55 @@
+
+      body {
+        background-color: #aed5f0;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        cursor: url('./public/cursor.png'), auto; /* Custom cursor image */
+      }
+      #canvas-container {
+        background-color: #aed5f0;
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+      }
+      canvas {
+        background-color: #aed5f0;
+        display: block;
+        cursor: url('./public/cursor.png'), crosshair;
+      }
+      
+
+      canvas:hover {
+        cursor: url('./public/cursor.png'), grab; 
+      }
+
+      canvas:active {
+        cursor: url('./public/cursor.png'), grabbing; 
+      }
+      .text-overlay {
+        position: absolute;
+        top: 20px;
+        left: 50%;
+        padding-top: 200px;
+        transform: translateX(-50%);
+        color: #333;
+        font-size: 50px;
+        font-weight: bold;
+        z-index: 100;
+        pointer-events: none;
+        text-align: center;
+      }
+      .instructions {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        padding-bottom: 350px;
+        transform: translateX(-50%);
+        color: #666;
+        font-size: 30px;
+        text-align: center;
+        z-index: 100;
+        pointer-events: none;
+      }
+  
